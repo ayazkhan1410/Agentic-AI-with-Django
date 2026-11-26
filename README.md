@@ -7,6 +7,20 @@ A Django REST API that uses **LangChain**, **LangGraph**, and a **supervisor** t
 
 Chat with the document agent over HTTP (`POST /api/chat/`), or run the full supervisor from Jupyter notebooks.
 
+## Screenshots
+
+Real screenshots: the REST API and Django admin running locally with sample documents, and agent runs saved in the project's Jupyter notebooks (OpenAI model output).
+
+| Supervisor routing a request | Document agent listing documents |
+|---|---|
+| ![Supervisor](project-images/07-notebook-supervisor.png) | ![Document agent](project-images/05-notebook-document-agent.png) |
+| **Agent creating and listing documents** | **Documents API (DRF browsable API)** |
+| ![Create document](project-images/06-notebook-create-document.png) | ![Documents API](project-images/01-api-documents.png) |
+| **Single document endpoint** | **Chat endpoint** |
+| ![Single document](project-images/02-api-single-document.png) | ![Chat endpoint](project-images/03-api-chat-endpoint.png) |
+| **Django admin** | |
+| ![Admin](project-images/04-admin-documents.png) | |
+
 ## Features
 
 - Document CRUD scoped to an owner (`user_id` in agent config)
@@ -88,6 +102,8 @@ Copy `.env.example` to `.env`. **Do not commit `.env`.**
 | `MOVIE_DB_READ_ACCESS_TOKEN` | TMDB Bearer token (used by the client) |
 | `SEARCH_MOVIE_URL` | TMDB search endpoint |
 | `MOVIE_DETAILS_URL` | TMDB details URL with `{movie_id}` placeholder |
+| `PERMIT_API_KEY` | Permit.io API key (roles notebook only, optional) |
+| `PERMIT_PDP_URL` | Permit.io PDP URL (optional) |
 
 ## API Endpoints
 
@@ -199,3 +215,4 @@ Run **cell 0** first in each notebook (`notebook/setup.py` bootstraps Django).
 | `10-tmdb-api-client.ipynb` | TMDB client |
 | `11-movie-discovery-ai-agent.ipynb` | Movie discovery agent |
 | `12-multi-agent-supervisor.ipynb` | Supervisor (documents + movies) |
+| `13-roles-and-permissions.ipynb` | Roles and permissions with Permit.io (`mypermit/`) |
